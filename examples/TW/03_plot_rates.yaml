@@ -1,0 +1,116 @@
+# Step 3: plot the reference and projected rate curves written by step 2, and
+# find when each CV set's rate converges to the reference rate.
+# Run from the repository root: plot-rates --config examples/TW/03_plot_rates.yaml
+output_dir: examples/TW/output/figures   # relative output paths below are inside it
+
+reference:
+  path: examples/TW/output/rate/tw_reference_both_rate.csv
+  y_col: C_q
+  label: "$q(x,y,z)$"
+  color: "0.35"
+  linestyle: ":"
+  linewidth: 1
+
+reference2:
+  path: examples/TW/output/rate/tw_reference_both_rate.csv
+  y_col: C_B
+  label: "$I_B$"
+  color: r
+  linestyle: ":"
+  linewidth: 1
+
+clusters:                 # one curve per line of cv_sets.txt
+  range: [1, 6]
+  skip: []
+  data_path_template: examples/TW/output/projected_rate/cluster_{i}_committor_rate.csv
+  cvs_path_template: examples/TW/output/cv_sets/tw_cvs_only_{i}.csv
+  cvs_col: selected_cv
+  y_col: C_q
+  cv_strip_prefixes: []
+
+hline:                    # reference rate from the C_q fit of step 2, with a 2-sigma band
+  enabled: true
+  fit_results_path: examples/TW/output/rate/tw_reference_both_fit_results.csv
+  method_col: C_q
+  value_col: slope_ps_inv
+  std_col: bootstrap_std_slope_ps_inv
+  n_std: 2.0
+  absolute: true
+  label: "$k_\\mathrm{ref}$"
+  error_label: "$k_\\mathrm{ref}\\pm2\\sigma$"
+  color: darkgray
+  lw: 1.0
+  zorder: -10
+
+trend_filter:
+  lambda_min: 1.0e-4
+  lambda_max: 1.0e3
+  n_lambda: 40
+  lambda_selection: bic
+  robust: true
+  huber_k: 1.345
+  n_std: 2.0
+  min_sustained_points: 1
+  min_sustained_duration: 0.1
+  ignore_initial_match: false
+  uncertainty_mode: reference
+  reference_mode: hline   # convergence = the CV set's rate stays within the hline band
+  plot_raw: true
+  save_fit_outputs: true
+
+convergence:
+  enabled: true
+  include_references: false
+  ylabel: "Conv. $\\tau$ (ps)"
+  figsize: [1.6, 1.6]
+  xtick_rotation: 45
+  output_path: tw_convergence.csv
+  plot_output_path: tw_convergence.pdf
+  derivative_agreement_plot_path: tw_derivative_agreement.pdf
+
+x_col: "tau(ps)"
+tau_divisor: 1.0
+x_label: "$\\tau$ (ps)"
+y0_label: "$C[q_{\\mathrm{proj}};\\tau]/p_A$"
+y1_label: "$\\dot{C}[q_{\\mathrm{proj}};\\tau]/p_A$ (ps$^{-1}$)"
+xlim: [0, 5]
+y0_ylim: null
+y1_ylim: null
+figsize: [1.6, 1.4]
+
+inset:
+  enabled: true
+  size_percent: [36, 36]
+  position: [58, 52]
+  xlim: [0.0, 2.0]
+  ylim: [0.0, 0.03]
+
+legend:
+  enabled: true
+  save_separate: true
+  separate_figsize: [1.6, 0.85]
+  fontsize: 9
+  ncols: 10
+  columnspacing: 0.8
+  loc: best
+  handlelength_fraction: 0.5
+
+output_path: tw_rates.pdf
+
+plot_layout:
+  tight_layout: true
+  bbox_inches: null
+  tight_layout_pad: 0.2
+
+plot_style:
+  font_size: 10
+  axes_labelsize: 10
+  legend_fontsize: 9
+  tick_labelsize: 10
+  contour_labelsize: 7
+  axes_labelpad: 0.5
+  xtick_labelpad: 0.2
+  ytick_labelpad: 0.2
+  line_width: 1
+  axis_linewidth: 0.5
+  tick_linewidth: 0.5

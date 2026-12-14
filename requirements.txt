@@ -1,0 +1,23 @@
+MDAnalysis==2.9.0
+PyYAML==6.0.1
+pyartemis==0.1.5
+clarabel==0.11.1
+cvxpy==1.7.5
+joblib==1.4.2
+kaleido==0.2.1
+matplotlib==3.9.2
+networkx==2.8.8
+numpy==1.26.4
+pandas==1.5.3
+plotly==6.0.1
+pyparsing==3.1.2  # used by matplotlib; newer versions deprecate the names matplotlib 3.9 calls
+python-louvain==0.16
+scikit-learn==1.5.1
+scikit-learn-extra==0.3.0
+scipy==1.13.1
+seaborn==0.12.2
+statsmodels==0.14.5
+tensorboard==2.17.0
+torch==2.4.1
+tqdm==4.67.1
+pytest==9.1.1

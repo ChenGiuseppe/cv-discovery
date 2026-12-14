@@ -1,0 +1,52 @@
+# All analysis input paths are relative to this YAML's directory.
+output_dir: ./committor_gradients
+device: cpu
+batch_size: 2048
+selection: [q_full]
+windows: [[0.4, 0.6], [0.45, 0.55], [0.49, 0.51], [0.499, 0.501]]
+bins: 20
+logit_range: [-10, 10]  # diagnostic bins only; main bins use the full symmetric data range
+min_effective_samples: 20
+logit_min_probability: 1.0e-12
+q_match_atol: 1.0e-5
+save_frame_values: false
+plots: true
+debug: false  # additional diagnostic figures; also enabled by --debug
+separatrix_level: 0.5
+plot:
+  plot_style: {mode: flexible}
+  plot_layout: {tight_layout: true}
+
+systems:
+  - name: system_1
+    trajectory: /path/to/system_1/trajectory.csv.gz
+    # EXACT trained-model input ordering; inputs are fed to the model unchanged.
+    features_path: /path/to/system_1/full_cvs.csv
+    features_column: selected_cv
+    scaling: standardized
+    model_output: committor
+    # auto uses exported forward_id logits when every member exposes them and
+    # checks forward(x) == sigmoid(forward_id(x)) on the first batch.
+    logit_method: auto
+    model_ensemble:
+      manifest: /path/to/system_1/ensemble_manifest.csv
+      # CPU defaults to cpu_model_fn when present, otherwise model_fn.
+      # manifest_column: cpu_model_fn
+    # Alternatively: model_fn: /path/to/system_1/model.pt
+    # Or: model_ensemble: {model_fns: [/path/member1.pt, /path/member2.pt]}
+    separatrix_config: /path/to/system_1/10_plot_separatrix.yaml
+    separatrix_path_base: /path/to/repository
+    values_frame_column: frame_index
+    # Omit for original trajectory CSV zero-based row IDs:
+    # trajectory_frame_column: frame_index
+
+  # Add more systems. Without separatrix_config/records, all trajectory rows
+  # are evaluated once, using weight_column (default weight; null is uniform).
+  # stride and n_frames follow Python slicing and apply only without records.
+  # - name: system_2
+  #   trajectory: /path/to/system_2/trajectory.csv.gz
+  #   features: [feature_a, feature_b]
+  #   model_fn: /path/to/system_2/model.pt
+  #   weight_column: weight
+  #   stride: 1
+  #   n_frames: null

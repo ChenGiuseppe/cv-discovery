@@ -1,0 +1,31 @@
+projected_rate:
+  label: "projected_fixture"
+  traj_fn_pattern: "test/fixtures/projected_rate/projected_traj.csv"
+  full_cvs: "test/fixtures/projected_rate/full_cvs.csv"
+  cvs: "test/fixtures/projected_rate/subset_cvs.csv"
+  q_full_column: "q_full"
+  out_dir: "test/output/projected_rate_fixture"
+  method: "committor"
+  print_rate: true
+  lag_step: 1
+  finish: 4
+  stride: 1
+  n_frames: 8
+  save_freq: 1000
+  timestep: 1.0
+  fit_window_ps: [1.0, 3.0]
+  separatrix_level: 0.5
+  separatrix_dq: 0.1
+  separatrix_hist_bins: 10
+  projection:
+    estimator: "knn"
+    n_neighbors: 3
+    kernel: "uniform"
+    exclude_self: true
+    standardize: true
+  trend_filter:
+    lambda_min: 1.0e-3
+    lambda_max: 1.0e-3
+    n_lambda: 1
+    robust: false
+  font_path: null

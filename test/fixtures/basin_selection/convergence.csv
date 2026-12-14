@@ -1,0 +1,4 @@
+source_type,cluster_index,label,converged,rank
+cluster,1,overlapping_x,True,1
+cluster,2,separating_y,True,2
+cluster,3,unused_z,True,3

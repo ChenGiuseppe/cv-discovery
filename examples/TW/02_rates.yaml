@@ -1,0 +1,60 @@
+# Step 2: rate constants from the trajectory.
+#
+# rate: the reference rate, from the time correlation of the trained committor
+#   q(x, y, z) (C_q) and of the basin-B indicator (C_B):
+#     cv-discovery rate examples/TW/02_rates.yaml
+# projected_rate: for each CV set in cv_sets.txt, the committor projected onto
+#   that set (k-nearest-neighbour average of q) and its rate:
+#     run-iterative examples/TW/02_rates.yaml --only projected_rate
+rate:
+  label: tw_reference
+  method: both
+  print_rate: true
+  traj_fn_pattern: examples/TW/data/tw_10ns.csv.gz
+  cvs: [x, y, z]
+  model_fn: examples/TW/output/models/tw_xyz_patience20_best_model.pt
+  out_dir: examples/TW/output/rate/
+  device: cpu
+  lag_step: 1
+  finish: 100
+  stride: 1
+  save_freq: 100          # MD steps per saved frame
+  timestep: 0.5           # fs per MD step
+  conv: 0.000001
+  fit_window_ps: [0.0, 5.0]
+  bootstrap:              # block bootstrap for the uncertainty of the fitted rate
+    block_sizes: [20000]  # frames (1 ns)
+    n_replicates: 100
+    random_seed: 12345
+
+generate:
+  clusters_path: examples/TW/cv_sets.txt
+  csv_out_dir: examples/TW/output/cv_sets/
+  stem: tw_cvs
+  skip_empty: true
+
+projected_rate:
+  label: tw_projected
+  method: committor
+  print_rate: true
+  traj_fn_pattern: examples/TW/data/tw_10ns.csv.gz
+  full_cvs: [x, y, z]
+  cvs: [x]                # replaced by each CV set from cv_sets.txt
+  model_fn: examples/TW/output/models/tw_xyz_patience20_best_model.pt
+  out_dir: examples/TW/output/projected_rate/
+  device: cpu
+  lag_step: 1
+  finish: 100
+  stride: 1
+  save_freq: 100
+  timestep: 0.5
+  conv: 0.000001
+  fit_window_ps: [0.0, 5.0]
+  projection:
+    estimator: knn
+    n_neighbors: 200
+    kernel: gaussian
+    bandwidth: auto
+    exclude_self: true
+    standardize: true
+    clip: [0.0, 1.0]

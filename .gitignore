@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.out
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+/output/
+test/output/
+test/generated/
+test/.cache/
+examples/*/output/
+.vscode/

@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: >-
+  If you use CVdiscovery, please cite the article below and the CVdiscovery
+  paper, which is in preparation (see "references").
+title: CVdiscovery
+abstract: >-
+  Collective-variable discovery for molecular dynamics trajectories with
+  variational committor networks and rate constants.
+type: software
+authors:
+  - family-names: Chen
+    given-names: Cheng Giuseppe
+version: 1.0.0
+date-released: 2026-12-14
+license: MIT
+repository-code: "https://github.com/ChenGiuseppe/cv-discovery"
+keywords:
+  - molecular dynamics
+  - collective variables
+  - committor
+  - rate constants
+  - machine learning
+preferred-citation:
+  type: article
+  title: >-
+    Discovering Reaction Pathways, Slow Variables, and Committor Probabilities
+    with Machine Learning
+  authors:
+    - family-names: Chen
+      given-names: Haochuan
+      orcid: "https://orcid.org/0000-0001-6447-1096"
+    - family-names: Roux
+      given-names: Benoît
+      orcid: "https://orcid.org/0000-0002-5254-2712"
+    - family-names: Chipot
+      given-names: Christophe
+      orcid: "https://orcid.org/0000-0002-9122-1698"
+  journal: Journal of Chemical Theory and Computation
+  year: 2023
+  volume: 19
+  issue: 14
+  start: 4414
+  end: 4426
+  doi: 10.1021/acs.jctc.3c00028
+references:
+  # Placeholder: replace the title and authors, and add the journal and DOI,
+  # when the paper is submitted or published.
+  - type: article
+    status: in-preparation
+    title: CVdiscovery paper (title to be added)
+    authors:
+      - family-names: Chen
+        given-names: Cheng Giuseppe

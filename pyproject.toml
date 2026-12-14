@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cvdiscovery"
+version = "1.0.0"
+description = "Collective-variable discovery for molecular dynamics trajectories with variational committor networks and rate constants."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Cheng Giuseppe Chen" }]
+license = { text = "MIT" }
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "MDAnalysis",
+    "PyYAML",
+    "cvxpy",
+    "joblib",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "pyartemis",
+    "scikit-learn",
+    "scipy",
+    "seaborn",
+    "statsmodels",
+    "tensorboard",
+    "torch",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+plot3d = ["plotly", "kaleido"]
+louvain = ["networkx", "python-louvain"]
+kmedoids = ["scikit-learn-extra"]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/ChenGiuseppe/cv-discovery"
+Repository = "https://github.com/ChenGiuseppe/cv-discovery"
+Issues = "https://github.com/ChenGiuseppe/cv-discovery/issues"
+
+[project.scripts]
+cv-discovery = "cvdiscovery.cli.cv_discovery:main"
+plot-committor = "cvdiscovery.cli.plot_committor:main"
+run-iterative = "cvdiscovery.cli.run_iterative:main"
+plot-rates = "cvdiscovery.cli.plot_rates:main"
+plot-separatrix = "cvdiscovery.cli.plot_separatrix:main"
+plot-projected-correlation = "cvdiscovery.cli.plot_projected_correlation:main"
+md-cluster = "cvdiscovery.cli.md_cluster:main"
+committor-paths = "cvdiscovery.cli.committor_paths:main"
+select-basin-clusters = "cvdiscovery.cli.select_basin_clusters:main"
+analyze-separatrix-normals = "cvdiscovery.cli.analyze_separatrix_normals:main"
+analyze-conformational-spread = "cvdiscovery.cli.analyze_conformational_spread:main"
+analyze-committor-gradients = "cvdiscovery.cli.analyze_committor_gradients:main"
+generate-inputs = "cvdiscovery.cli.generate_inputs:main"
+plot-pathways = "cvdiscovery.cli.plot_pathways:main"
+plot-reference-rate = "cvdiscovery.cli.plot_reference_rate:main"
+md-cluster-mfpt = "cvdiscovery.cli.md_cluster_mfpt:main"
+render-vmd-pairs = "cvdiscovery.cli.render_vmd_pairs:main"
+
+[tool.setuptools.packages.find]
+include = ["cvdiscovery*"]

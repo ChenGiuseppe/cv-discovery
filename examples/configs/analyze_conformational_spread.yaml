@@ -1,0 +1,44 @@
+# Paths in this file are relative to this YAML's directory.
+output_dir: ./conformational_spread
+selection: [q_full, q_projected]
+windows: [[0.4, 0.6], [0.45, 0.55], [0.49, 0.51], [0.499, 0.501]]
+bins: 20
+logit_range: [-10, 10]
+min_effective_samples: 20
+plots: true
+
+systems:
+  - name: system_1
+    trajectory: /path/to/system_1/trajectory.csv.gz
+    features_path: /path/to/system_1/full_cvs.csv
+    features_column: selected_cv
+    scaling: standardized
+    # The existing separatrix config lists all clusters and additional CV sets,
+    # q columns, and equilibrium weighting. It must reference original q outputs.
+    separatrix_config: /path/to/system_1/10_plot_separatrix.yaml
+    # Imported plot-config input paths follow its usual execution-directory
+    # convention. Set this when those paths are relative:
+    separatrix_path_base: /path/to/repository
+    # Omit trajectory_frame_column for zero-based ORIGINAL trajectory row IDs.
+    # Set it when your trajectory has explicit unique IDs (including frame IDs
+    # that repeat between files: first create a globally unique key in both).
+    # trajectory_frame_column: frame_index
+    values_frame_column: frame_index
+    # Only RAW periodic features require embedding. Already encoded _sin/_cos
+    # features must not be listed here. Periods use the input feature's units.
+    periodic: {}
+    # periodic: {phi: 6.283185307179586, psi: 6.283185307179586}
+
+  # Add other systems with their own trajectory, features, and plot config.
+  # Alternatively supply records explicitly (also supports single-CV sets):
+  # - name: system_2
+  #   trajectory: /path/to/system_2/features.csv.gz
+  #   features: [distance_1, distance_2]
+  #   columns: {q_full: q_full_mean, q_projected: q_projected, weight_column: weight}
+  #   records:
+  #     - label: CV_1
+  #       path: /path/to/system_2/CV_1_projected_values.csv
+  #       features: [distance_1]
+  #     - label: combined
+  #       path: /path/to/system_2/combined_projected_values.csv
+  #       features: [distance_1, distance_2]

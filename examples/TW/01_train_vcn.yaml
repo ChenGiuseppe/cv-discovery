@@ -1,0 +1,18 @@
+# Step 1: train the reference committor q(x, y, z) on the 10 ns trajectory.
+# Run from the repository root: cv-discovery train_vcn examples/TW/01_train_vcn.yaml
+train_vcn:
+  label: tw_xyz
+  traj_fn_pattern: examples/TW/data/tw_10ns.csv.gz
+  cvs: [x, y, z]
+  time_shift: 2          # lag between paired frames, in saved frames (2 x 0.05 ps)
+  num_layers: 4
+  num_nodes: 64
+  epochs: 100            # validation loss changes by ~1% between 100 and 150 epochs
+  patience: 20
+  batch_size_factor: 0.6
+  val_ratio: 0.1
+  learning_rate: 1.0e-4
+  seed: 12345
+  device: cpu
+  out_dir: examples/TW/output/models/
+  plot_cvs: [x, y]
